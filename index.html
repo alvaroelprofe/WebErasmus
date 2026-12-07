@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebErasmus · Aprende a utilizar la tecnología</title>
+  <link rel="stylesheet" href="videoteca.css">
+  <script src="videos.js" defer></script>
+  <script src="videoteca.js" defer></script>
+</head>
+<body style="margin:0">
+<main class="vi" data-videoteca>
+  <header class="vi-hero"><div class="vi-wrap">
+    <p class="vi-kicker">PROYECTO ERASMUS · EDUCACIÓN DIGITAL</p>
+    <h1>Aprende a utilizar la tecnología<span>.</span></h1>
+    <p class="vi-intro">Tutoriales creados por el alumnado para ayudar a todas las personas a desenvolverse en el mundo digital con mayor autonomía, confianza y seguridad.</p>
+    <a class="vi-explore" href="#vi-catalogo">Explorar los vídeos ↓</a>
+  </div></header>
+  <section class="vi-wrap vi-catalog" id="vi-catalogo" aria-labelledby="vi-heading">
+    <div class="vi-sectionhead"><div><p class="vi-kicker">VIDEOTECA</p><h2 id="vi-heading">¿Qué quieres aprender?</h2></div><p class="vi-count" data-count role="status" aria-live="polite"></p></div>
+    <label class="vi-search">Buscar vídeos<input type="search" placeholder="Por ejemplo: cita médica, PDF, seguridad…" data-search></label>
+    <div class="vi-filters" data-filters role="group" aria-label="Filtrar por categoría"></div>
+    <div class="vi-grid" data-grid></div>
+    <noscript>Activa JavaScript para consultar el catálogo.</noscript>
+  </section>
+  <footer class="vi-footer"><div class="vi-wrap">WebErasmus · Aprendizaje digital para todas las personas.</div></footer>
+  <dialog class="vi-dialog" data-dialog aria-labelledby="vi-dialog-title">
+    <div class="vi-dialog-head"><h2 id="vi-dialog-title"></h2><button type="button" class="vi-close" aria-label="Cerrar vídeo">×</button></div>
+    <div class="vi-player" data-player></div><p data-dialog-desc></p>
+    <a data-youtube target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>
+    <p class="vi-notice">El reproductor externo de YouTube se carga al abrir el vídeo.</p>
+  </dialog>
+</main>
+</body>
+</html>
