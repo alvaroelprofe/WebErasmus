@@ -7,12 +7,11 @@
 .vi h1{font-size:clamp(1.9rem,3.8vw,3.1rem);line-height:1.12;letter-spacing:-.035em;margin-block:0 10px;max-width:none}.vi h1 span{color:var(--vi-accent)}
 .vi-intro{max-width:84ch;color:#e1eeea;font-size:1rem}
 .vi-catalog{padding-block:45px 60px}.vi-sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.vi h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2}.vi-count{color:var(--vi-muted)}
-.vi-search{display:block;font-weight:650;margin-bottom:16px}.vi-search input{display:block;width:100%;margin-top:5px;border:1px solid #8da49e;border-radius:9px;padding:12px 15px;background:white;color:var(--vi-ink)}
 .vi-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 25px}.vi-filter{border:1px solid #9db4ab;border-radius:24px;padding:8px 15px;background:white;color:#23483f}.vi-filter[aria-pressed=true]{background:#153a3c;color:#fff;border-color:#153a3c}
 .vi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px}
 .vi-card{background:white;border:1px solid var(--vi-line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 12px #153a3c09}
 .vi-thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:#d9ebe4;color:#234e4b;font-size:3.1rem;font-weight:750;letter-spacing:-.05em}.vi-card:nth-child(3n+2) .vi-thumb{background:#e7e4f2;color:#524873}.vi-card:nth-child(3n+3) .vi-thumb{background:#f3e8d4;color:#795622}.vi-play{position:absolute;bottom:12px;right:12px;background:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:1.05rem}
-.vi-card-body{display:flex;flex-direction:column;gap:10px;padding:20px;flex:1}.vi-category{font-size:.82rem;font-weight:750;color:#286653}.vi h3{font-size:1.23rem;line-height:1.3}.vi-card-desc{color:var(--vi-muted);margin-bottom:10px!important}.vi-open{align-self:start;margin-top:auto;border:0;border-radius:7px;background:#153a3c;color:white;font-weight:700;padding:10px 16px}
+.vi-card-body{display:flex;flex-direction:column;gap:10px;padding:20px;flex:1}.vi-category{font-size:.82rem;font-weight:750;color:#286653}.vi h3{font-size:1.23rem;line-height:1.3}.vi-card-desc{color:var(--vi-muted);margin-bottom:0!important}
 .vi-empty{grid-column:1/-1;color:var(--vi-muted);padding:25px 0}.vi-footer{background:#e6eeea;padding:25px 0;color:#3e5751;font-size:.95rem}
 .vi-dialog{color:var(--vi-ink);background:white;border:0;border-radius:14px;width:min(92vw,820px);max-height:92vh;padding:22px;overflow:auto;box-shadow:0 16px 70px #0005}.vi-dialog::backdrop{background:#0b2024b8}.vi-dialog-head{display:flex;align-items:start;gap:15px;justify-content:space-between;margin-bottom:15px}.vi-dialog-head h2{font-size:1.35rem}.vi-close{border:1px solid var(--vi-line);background:#f3f6f5;color:var(--vi-ink);border-radius:8px;min-width:44px;min-height:44px;font-size:1.5rem!important}.vi-player{aspect-ratio:16/9;background:#15282c;margin-bottom:14px}.vi-player iframe{border:0;width:100%;height:100%;display:block}.vi-dialog a{display:inline-block;color:#235d4a;font-weight:700;margin-top:12px}.vi-notice{font-size:.9rem;color:var(--vi-muted);margin-top:8px!important}
 
@@ -31,3 +30,11 @@
 .vi-language button:focus-visible{outline:2px solid white;outline-offset:-3px}
 @media(max-width:850px){.vi-hero{grid-template-columns:minmax(0,1fr) auto;gap:14px}.vi-eu-brand{grid-column:1;grid-row:1}.vi-language{grid-column:2;grid-row:1}.vi-hero-copy{grid-column:1/-1;grid-row:2}}
 @media(max-width:400px){.vi-language button{padding:7px 6px;font-size:.75rem}.vi-eu-brand{gap:7px}.vi-eu-brand .vi-kicker{font-size:.6rem;letter-spacing:0}}
+
+/* Cada tarjeta completa abre su vídeo; botón sin texto visible, accesible mediante teclado. */
+.vi-card{position:relative;transition:box-shadow .16s ease,transform .16s ease}
+.vi-card-action{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;border:0;background:transparent;border-radius:inherit;padding:0;cursor:pointer}
+.vi-card-action:focus-visible{outline:3px solid #177e66;outline-offset:-4px}
+.vi-card:focus-within{box-shadow:0 0 0 3px #177e66}
+@media(hover:hover){.vi-card:hover{box-shadow:0 8px 22px #153a3c20;transform:translateY(-2px)}.vi-card:hover .vi-play{background:#a9e3b2}}
+@media(prefers-reduced-motion:reduce){.vi-card{transition:none}.vi-card:hover{transform:none}}
