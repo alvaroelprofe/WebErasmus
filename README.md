@@ -11,7 +11,7 @@ Primera versión con siete tutoriales reales. Nombre visual y categorías provis
 
 ## Prueba local
 
-Descarga los archivos y abre index.html en un navegador moderno. El catálogo no necesita servidor ni dependencias. Los vídeos requieren Internet y permisos de inserción; se proporciona un enlace alternativo a YouTube. El reproductor se carga únicamente al pulsar Ver vídeo y utiliza youtube-nocookie.com. La reproducción real debe verificarse desde la página servida por HTTP(S).
+Descarga los archivos y abre index.html en un navegador moderno. El catálogo no necesita servidor ni dependencias. Los vídeos requieren Internet y permisos de inserción; se proporciona un enlace alternativo a YouTube. El reproductor se carga al pulsar la miniatura o tarjeta, reemplaza la miniatura y solicita reproducción automática. Utiliza youtube-nocookie.com. Solo se mantiene un reproductor activo a la vez; se ofrece un enlace alternativo a YouTube. La reproducción real debe verificarse desde la página servida por HTTP(S).
 
 ## Actualización
 
@@ -19,7 +19,7 @@ Añadir al catálogo únicamente el título, descripción, categoría, símbolo 
 
 ## Integración
 
-La web es estática y no requiere framework. Para integrarla en otro sitio, adaptar el fragmento main y cargar los recursos en el orden indicado; alternativamente puede usarse un iframe si la plataforma lo permite. Pendiente conocer el CMS, identidad visual y políticas de privacidad/accesibilidad del instituto. El repositorio es privado y todavía no se ha configurado un alojamiento público.
+La web es estática y no requiere framework. Para integrarla en otro sitio, adaptar el fragmento main y cargar los recursos en el orden indicado; alternativamente puede usarse un iframe si la plataforma lo permite. Pendiente conocer el CMS, identidad visual y políticas de privacidad/accesibilidad del instituto. El sitio se publica en GitHub Pages.
 
 ## Idiomas
 

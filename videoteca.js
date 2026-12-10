@@ -5,7 +5,6 @@
   const videos = (window.videotecaVideos || []).filter(v => /^[A-Za-z0-9_-]{11}$/.test(v.youtubeId));
   const $ = sel => root.querySelector(sel);
   const grid = $("[data-grid]"), filters = $("[data-filters]");
-  const dialog = $("[data-dialog]"), player = $("[data-player]"), youtubeLink = $("[data-youtube]");
   const messages = {
   "es": {
     "eu": "Unión Europea",
@@ -20,8 +19,8 @@
     "many": " vídeos",
     "empty": "No hay vídeos en esta categoría.",
     "preview": "Vista previa no disponible",
-    "watch": "Ver vídeo",
-    "close": "Cerrar vídeo",
+    "watch": "Reproducir vídeo",
+    "close": "Detener vídeo",
     "youtube": "Abrir en YouTube ↗",
     "notice": "Las miniaturas proceden de YouTube. El reproductor externo se carga al abrir el vídeo.",
     "footer": "WebErasmus · Aprendizaje digital para todas las personas.",
@@ -41,8 +40,8 @@
     "many": " videos",
     "empty": "No videos in this category.",
     "preview": "Preview unavailable",
-    "watch": "Watch video",
-    "close": "Close video",
+    "watch": "Play video",
+    "close": "Stop video",
     "youtube": "Open on YouTube ↗",
     "notice": "Thumbnails are provided by YouTube. The external video player loads when you open a video.",
     "footer": "WebErasmus · Digital learning for everyone.",
@@ -57,7 +56,7 @@
   "Trámites digitales": "Online services",
   "Salud digital": "Digital health"
 };
-  let language="es", category="", opener=null;
+  let language="es", category="", activePlayer=null;
   try { const saved=localStorage.getItem("weberasmus-language"); if(saved==="en"||saved==="es")language=saved; } catch {}
   const t=key=>messages[language][key];
   const localized=v=>language==="en"&&v.en?{...v,...v.en}:v;
@@ -79,7 +78,6 @@
     for(const el of root.querySelectorAll("[data-i18n]"))el.textContent=t(el.dataset.i18n);
     for(const b of root.querySelectorAll("[data-lang]"))b.setAttribute("aria-pressed",String(b.dataset.lang===language));
     filters.setAttribute("aria-label",t("filters"));
-    $(".vi-close").setAttribute("aria-label",t("close"));
     $(".vi-eu-flag").setAttribute("aria-label",t("flag"));
     renderFilters();render();
   }
@@ -89,13 +87,34 @@
     try{localStorage.setItem("weberasmus-language",language);}catch{}
     applyLanguage();
   });
-  function openVideo(v,button) {
-    v=localized(v); opener=button; player.replaceChildren(); $("#vi-dialog-title").textContent=v.title; $("[data-dialog-desc]").textContent=v.description;
-    const frame=make("iframe"); frame.src="https://www.youtube-nocookie.com/embed/"+v.youtubeId+"?hl="+language+(language==="en"?"&cc_lang_pref=en&cc_load_policy=1":""); frame.title=v.title;
-    frame.allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"; frame.allowFullscreen=true; frame.referrerPolicy="strict-origin-when-cross-origin"; player.append(frame);
-    youtubeLink.href="https://www.youtube.com/watch?v="+v.youtubeId; dialog.showModal();
+  function stopVideo(restoreFocus=false){
+    if(!activePlayer)return;
+    const previous=activePlayer; activePlayer=null;
+    previous.restore(restoreFocus);
+  }
+  function playVideo(original,thumb,button,actions,card){
+    stopVideo();
+    const v=localized(original);
+    const preview=[...thumb.childNodes];
+    const frame=make("iframe","vi-inline-player");
+    const params=new URLSearchParams({autoplay:"1",playsinline:"1",rel:"0",hl:language});
+    if(language==="en"){params.set("cc_lang_pref","en");params.set("cc_load_policy","1");}
+    frame.title=v.title;
+    frame.allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+    frame.allowFullscreen=true;
+    frame.referrerPolicy="strict-origin-when-cross-origin";
+    frame.src="https://www.youtube-nocookie.com/embed/"+v.youtubeId+"?"+params.toString();
+    thumb.removeAttribute("aria-hidden");thumb.replaceChildren(frame);
+    button.hidden=true;actions.hidden=false;card.classList.add("vi-playing");
+    activePlayer={restore(focus){
+      thumb.replaceChildren(...preview);thumb.setAttribute("aria-hidden","true");
+      button.hidden=false;actions.hidden=true;card.classList.remove("vi-playing");
+      if(focus)button.focus();
+    }};
+    frame.focus();
   }
   function render() {
+    stopVideo();
     const result=videos.filter(v=>!category||v.category===category);
     $("[data-count]").textContent=result.length+(result.length===1?t("one"):t("many"));
     grid.replaceChildren();
@@ -127,11 +146,13 @@
       const body=make("div","vi-card-body");body.append(make("span","vi-category",v.category),make("h3","",v.title),make("p","vi-card-desc",v.description));
       const b=make("button","vi-card-action");
       b.type="button"; b.setAttribute("aria-label",t("watch")+": "+v.title);
-      b.addEventListener("click",()=>openVideo(original,b));
+      const actions=make("div","vi-inline-actions");actions.hidden=true;
+      const stop=make("button","vi-stop",t("close"));stop.type="button";stop.addEventListener("click",()=>stopVideo(true));
+      const link=make("a","vi-youtube-link",t("youtube"));link.href="https://www.youtube.com/watch?v="+v.youtubeId;link.target="_blank";link.rel="noopener noreferrer";
+      actions.append(stop,link);body.append(actions);
+      b.addEventListener("click",()=>playVideo(original,thumb,b,actions,card));
       card.append(thumb,body,b);grid.append(card);
     }
   }
-  $(".vi-close").addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("close",()=>{player.replaceChildren(); if(opener)opener.focus();});
   applyLanguage();
 })();

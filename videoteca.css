@@ -13,7 +13,6 @@
 .vi-thumb{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:#d9ebe4;color:#234e4b;font-size:3.1rem;font-weight:750;letter-spacing:-.05em}.vi-card:nth-child(3n+2) .vi-thumb{background:#e7e4f2;color:#524873}.vi-card:nth-child(3n+3) .vi-thumb{background:#f3e8d4;color:#795622}.vi-play{position:absolute;bottom:12px;right:12px;background:#fff;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-size:1.05rem}
 .vi-card-body{display:flex;flex-direction:column;gap:10px;padding:20px;flex:1}.vi-category{font-size:.82rem;font-weight:750;color:#286653}.vi h3{font-size:1.23rem;line-height:1.3}.vi-card-desc{color:var(--vi-muted);margin-bottom:0!important}
 .vi-empty{grid-column:1/-1;color:var(--vi-muted);padding:25px 0}.vi-footer{background:#e6eeea;padding:25px 0;color:#3e5751;font-size:.95rem}
-.vi-dialog{color:var(--vi-ink);background:white;border:0;border-radius:14px;width:min(92vw,820px);max-height:92vh;padding:22px;overflow:auto;box-shadow:0 16px 70px #0005}.vi-dialog::backdrop{background:#0b2024b8}.vi-dialog-head{display:flex;align-items:start;gap:15px;justify-content:space-between;margin-bottom:15px}.vi-dialog-head h2{font-size:1.35rem}.vi-close{border:1px solid var(--vi-line);background:#f3f6f5;color:var(--vi-ink);border-radius:8px;min-width:44px;min-height:44px;font-size:1.5rem!important}.vi-player{aspect-ratio:16/9;background:#15282c;margin-bottom:14px}.vi-player iframe{border:0;width:100%;height:100%;display:block}.vi-dialog a{display:inline-block;color:#235d4a;font-weight:700;margin-top:12px}.vi-notice{font-size:.9rem;color:var(--vi-muted);margin-top:8px!important}
 
 /* Identidad europea y vistas previas reales de YouTube */
 .vi-eu-brand{display:flex;align-items:flex-start;gap:10px;margin:0;min-width:0}.vi-eu-flag{display:block;width:48px;height:32px;max-width:48px;max-height:32px;flex:none;border:1px solid #ffffff80;box-shadow:0 2px 6px #0002}.vi-eu-label{font-size:.98rem;font-weight:750;color:#fff;line-height:1.35}.vi-eu-brand .vi-kicker{margin-top:4px;line-height:1.35;font-size:.68rem;letter-spacing:.08em}.vi-thumb{overflow:hidden;background:#d9ebe4}.vi-thumbnail{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.vi-thumbnail-fallback{font-size:.95rem;letter-spacing:0;padding:16px;text-align:center}.vi-play{z-index:1;box-shadow:0 2px 8px #0003;color:#153a3c}
@@ -38,3 +37,11 @@
 .vi-card:focus-within{box-shadow:0 0 0 3px #177e66}
 @media(hover:hover){.vi-card:hover{box-shadow:0 8px 22px #153a3c20;transform:translateY(-2px)}.vi-card:hover .vi-play{background:#a9e3b2}}
 @media(prefers-reduced-motion:reduce){.vi-card{transition:none}.vi-card:hover{transform:none}}
+
+/* Reproducción en el mismo espacio de la miniatura. */
+.vi-playing .vi-thumb{background:#000;display:block}
+.vi-inline-player{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}
+.vi-inline-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.85rem;padding-top:8px}
+.vi-stop{border:1px solid #9db4ab;border-radius:6px;background:white;color:#23483f;padding:6px 10px;font-weight:650}
+.vi .vi-youtube-link{color:#235d4a;font-weight:650;text-decoration:underline}
+.vi-playing:hover{transform:none}
