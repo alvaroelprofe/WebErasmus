@@ -6,7 +6,7 @@ Primera versión con siete tutoriales reales. Nombre visual y categorías provis
 
 - `index.html`: estructura y contenido.
 - `videoteca.css`: estilos encapsulados bajo la clase `.vi`.
-- `videoteca.js`: buscador, filtros y reproductor.
+- `videoteca.js`: filtros y reproductor; cada tarjeta abre el vídeo directamente.
 - `videos.js`: catálogo de títulos, categorías, descripciones e identificadores de YouTube.
 
 ## Prueba local
