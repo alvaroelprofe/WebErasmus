@@ -21,3 +21,13 @@
 
 .vi-hero-copy{min-width:0;max-width:1080px;align-self:center}
 @media (max-width:720px){.vi-hero{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}.vi-eu-brand{align-items:center}.vi h1{font-size:clamp(1.8rem,5vw,2.4rem)}}
+
+/* Selector de idioma, integrado en la cabecera compacta. */
+.vi-hero{grid-template-columns:minmax(0,210px) minmax(0,1fr) auto;gap:clamp(12px,2vw,28px)}
+.vi h1 .vi-heading-text{color:inherit}
+.vi-language{display:flex;align-items:center;justify-self:end;border:1px solid #ffffff80;border-radius:8px;overflow:hidden;white-space:nowrap;align-self:start}
+.vi-language button{border:0;background:transparent;color:#fff;padding:7px 10px;font-size:.82rem;font-weight:650;min-height:40px}
+.vi-language button[aria-pressed=true]{background:var(--vi-accent);color:#153a3c}
+.vi-language button:focus-visible{outline:2px solid white;outline-offset:-3px}
+@media(max-width:850px){.vi-hero{grid-template-columns:minmax(0,1fr) auto;gap:14px}.vi-eu-brand{grid-column:1;grid-row:1}.vi-language{grid-column:2;grid-row:1}.vi-hero-copy{grid-column:1/-1;grid-row:2}}
+@media(max-width:400px){.vi-language button{padding:7px 6px;font-size:.75rem}.vi-eu-brand{gap:7px}.vi-eu-brand .vi-kicker{font-size:.6rem;letter-spacing:0}}
