@@ -143,7 +143,9 @@
       image.addEventListener("load",()=>{if(image.naturalWidth<=120)nextThumbnail();});
       image.src=sources[0];
       thumb.append(image,fallback,make("span","vi-play","▶"));
-      const body=make("div","vi-card-body");body.append(make("span","vi-category",v.category),make("h3","",v.title),make("p","vi-card-desc",v.description));
+      const heading=make("header","vi-card-heading");
+      heading.append(make("span","vi-category",v.category),make("h3","",v.title));
+      const body=make("div","vi-card-body");body.append(make("p","vi-card-desc",v.description));
       const b=make("button","vi-card-action");
       b.type="button"; b.setAttribute("aria-label",t("watch")+": "+v.title);
       const actions=make("div","vi-inline-actions");actions.hidden=true;
@@ -151,7 +153,7 @@
       const link=make("a","vi-youtube-link",t("youtube"));link.href="https://www.youtube.com/watch?v="+v.youtubeId;link.target="_blank";link.rel="noopener noreferrer";
       actions.append(stop,link);body.append(actions);
       b.addEventListener("click",()=>playVideo(original,thumb,b,actions,card));
-      card.append(thumb,body,b);grid.append(card);
+      card.append(heading,thumb,body,b);grid.append(card);
     }
   }
   applyLanguage();
