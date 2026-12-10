@@ -4,7 +4,7 @@
   if (!root) return;
   const videos = (window.videotecaVideos || []).filter(v => /^[A-Za-z0-9_-]{11}$/.test(v.youtubeId));
   const $ = sel => root.querySelector(sel);
-  const grid = $("[data-grid]"), filters = $("[data-filters]"), search = $("[data-search]");
+  const grid = $("[data-grid]"), filters = $("[data-filters]");
   const dialog = $("[data-dialog]"), player = $("[data-player]"), youtubeLink = $("[data-youtube]");
   const messages = {
   "es": {
@@ -14,13 +14,11 @@
     "intro": "Tutoriales creados por el alumnado para ayudar a todas las personas a desenvolverse en el mundo digital con mayor autonomía, confianza y seguridad.",
     "library": "VIDEOTECA",
     "question": "¿Qué quieres aprender?",
-    "search": "Buscar vídeos",
-    "placeholder": "Por ejemplo: cita médica, PDF, seguridad…",
     "filters": "Filtrar por categoría",
     "all": "Todos",
     "one": " vídeo",
     "many": " vídeos",
-    "empty": "No hay vídeos que coincidan con tu búsqueda.",
+    "empty": "No hay vídeos en esta categoría.",
     "preview": "Vista previa no disponible",
     "watch": "Ver vídeo",
     "close": "Cerrar vídeo",
@@ -37,13 +35,11 @@
     "intro": "Tutorials created by students to help everyone navigate the digital world with greater independence, confidence and safety.",
     "library": "VIDEO LIBRARY",
     "question": "What would you like to learn?",
-    "search": "Search videos",
-    "placeholder": "For example: medical appointment, PDF, safety…",
     "filters": "Filter by category",
     "all": "All",
     "one": " video",
     "many": " videos",
-    "empty": "No videos match your search.",
+    "empty": "No videos in this category.",
     "preview": "Preview unavailable",
     "watch": "Watch video",
     "close": "Close video",
@@ -66,7 +62,6 @@
   const t=key=>messages[language][key];
   const localized=v=>language==="en"&&v.en?{...v,...v.en}:v;
   const categoryName=cat=>language==="en"?(categoryEnglish[cat]||videos.find(v=>v.category===cat&&v.en)?.en.category||cat):cat;
-  const normalize = value => String(value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const make = (tag, cls, value) => {const node=document.createElement(tag); if(cls)node.className=cls; if(value!==undefined)node.textContent=value; return node;};
   const categories = [...new Set(videos.map(v=>v.category))];
   function renderFilters(){
@@ -83,7 +78,6 @@
     if(document.querySelector("body > main[data-videoteca]")===root){document.documentElement.lang=language;document.title=t("pageTitle");}
     for(const el of root.querySelectorAll("[data-i18n]"))el.textContent=t(el.dataset.i18n);
     for(const b of root.querySelectorAll("[data-lang]"))b.setAttribute("aria-pressed",String(b.dataset.lang===language));
-    search.placeholder=t("placeholder");
     filters.setAttribute("aria-label",t("filters"));
     $(".vi-close").setAttribute("aria-label",t("close"));
     $(".vi-eu-flag").setAttribute("aria-label",t("flag"));
@@ -102,8 +96,7 @@
     youtubeLink.href="https://www.youtube.com/watch?v="+v.youtubeId; dialog.showModal();
   }
   function render() {
-    const words=normalize(search.value).trim().split(/\s+/).filter(Boolean);
-    const result=videos.filter(v=>(!category||v.category===category)&&words.every(w=>normalize([v.title,v.category,v.description,v.en?.title,v.en?.category,v.en?.description].join(" ")).includes(w)));
+    const result=videos.filter(v=>!category||v.category===category);
     $("[data-count]").textContent=result.length+(result.length===1?t("one"):t("many"));
     grid.replaceChildren();
     if(!result.length){grid.append(make("p","vi-empty",t("empty")));return;}
@@ -132,10 +125,12 @@
       image.src=sources[0];
       thumb.append(image,fallback,make("span","vi-play","▶"));
       const body=make("div","vi-card-body");body.append(make("span","vi-category",v.category),make("h3","",v.title),make("p","vi-card-desc",v.description));
-      const b=make("button","vi-open",t("watch")+" →");b.type="button";b.setAttribute("aria-label",t("watch")+": "+v.title);b.addEventListener("click",()=>openVideo(v,b));body.append(b);card.append(thumb,body);grid.append(card);
+      const b=make("button","vi-card-action");
+      b.type="button"; b.setAttribute("aria-label",t("watch")+": "+v.title);
+      b.addEventListener("click",()=>openVideo(original,b));
+      card.append(thumb,body,b);grid.append(card);
     }
   }
-  search.addEventListener("input",render);
   $(".vi-close").addEventListener("click",()=>dialog.close());
   dialog.addEventListener("close",()=>{player.replaceChildren(); if(opener)opener.focus();});
   applyLanguage();
