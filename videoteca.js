@@ -28,7 +28,18 @@
     grid.replaceChildren();
     if(!result.length){grid.append(make("p","vi-empty","No hay vídeos que coincidan con tu búsqueda."));return;}
     for(const v of result){
-      const card=make("article","vi-card"),thumb=make("div","vi-thumb",v.symbol);thumb.setAttribute("aria-hidden","true");thumb.append(make("span","vi-play","▶"));
+      const card=make("article","vi-card"),thumb=make("div","vi-thumb");
+      thumb.setAttribute("aria-hidden","true");
+      const image=make("img","vi-thumbnail");
+      image.alt=""; image.loading="lazy"; image.decoding="async"; image.referrerPolicy="no-referrer";
+      const fallback=make("span","vi-thumbnail-fallback","Vista previa no disponible");
+      fallback.hidden=true;
+      image.addEventListener("error",()=>{
+        if(!image.dataset.retried){image.dataset.retried="true";image.src="https://i.ytimg.com/vi/"+v.youtubeId+"/hqdefault.jpg";}
+        else{image.hidden=true;fallback.hidden=false;}
+      });
+      image.src="https://i.ytimg.com/vi/"+v.youtubeId+"/mqdefault.jpg";
+      thumb.append(image,fallback,make("span","vi-play","▶"));
       const body=make("div","vi-card-body");body.append(make("span","vi-category",v.category),make("h3","",v.title),make("p","vi-card-desc",v.description));
       const b=make("button","vi-open","Ver vídeo →");b.type="button";b.setAttribute("aria-label","Ver vídeo: "+v.title);b.addEventListener("click",()=>openVideo(v,b));body.append(b);card.append(thumb,body);grid.append(card);
     }
